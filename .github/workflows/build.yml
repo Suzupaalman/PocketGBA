@@ -7,6 +7,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unzip project
         run: unzip -o ./*.zip -d proj
+      - name: Fix library name
+        run: sed -i 's/LibretroDroid:0.9.0/libretrodroid:0.9.0/' proj/app/build.gradle
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
