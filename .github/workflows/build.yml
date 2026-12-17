@@ -5,7 +5,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - name: Unzip project
+        run: unzip -o PocketGBA-root.zip
+      - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: '17' }
       - name: Make gradlew executable
         run: chmod +x ./gradlew
